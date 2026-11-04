@@ -29,6 +29,7 @@ export interface ColumnProfile {
     health_score: number;
     suggestions: Suggestion[];
     exceptions: ExceptionAlert[];
+    top_values?: Array<{ value: string; percentage: number }>;
 }
 
 export const profilingApi = {

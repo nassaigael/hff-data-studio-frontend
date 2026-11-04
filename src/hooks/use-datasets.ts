@@ -4,8 +4,8 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tansta
 import { toast } from "sonner";
 import { datasetsApi, type GetDatasetsParams } from "@/lib/api/datasets";
 import { ApiError } from "@/lib/api/errors";
-import type { DatasetResponse } from "@/types/dataset";
 import type { PageResponse } from "@/types/common";
+import type { DatasetResponse, DatasetRowsResponse } from "@/types/dataset";
 
 export const datasetKeys = {
     all: ["datasets"] as const,
@@ -14,6 +14,8 @@ export const datasetKeys = {
     details: () => [...datasetKeys.all, "detail"] as const,
     detail: (id: string) => [...datasetKeys.details(), id] as const,
     columns: (id: string) => [...datasetKeys.all, "columns", id] as const,
+    rows: (id: string, page: number, size: number) =>
+        [...datasetKeys.all, "rows", id, page, size] as const,
     statistics: () => [...datasetKeys.all, "statistics"] as const,
 };
 
@@ -48,6 +50,16 @@ export function useDatasetColumns(datasetId: string | null) {
         queryFn: () => datasetsApi.getColumns(datasetId!),
         enabled: !!datasetId,
         staleTime: 60_000,
+    });
+}
+
+export function useDatasetRows(datasetId: string | null, page: number, size: number) {
+    return useQuery<DatasetRowsResponse>({
+        queryKey: datasetKeys.rows(datasetId ?? "", page, size),
+        queryFn: () => datasetsApi.getRows(datasetId!, page, size),
+        enabled: !!datasetId,
+        staleTime: 30_000,
+        placeholderData: (prev) => prev,
     });
 }
 

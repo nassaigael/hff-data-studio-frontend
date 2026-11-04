@@ -2,6 +2,7 @@ import { apiClient } from "./client";
 import type {
     DatasetColumnResponse,
     DatasetResponse,
+    DatasetRowsResponse,
     DatasetStatisticsResponse,
 } from "@/types/dataset";
 import type { PageResponse } from "@/types/common";
@@ -47,6 +48,18 @@ export const datasetsApi = {
     async getColumns(datasetId: string): Promise<DatasetColumnResponse[]> {
         const response = await apiClient.get<DatasetColumnResponse[]>(
             `/datasets/${datasetId}/columns`
+        );
+        return response.data;
+    },
+
+    async getRows(
+        datasetId: string,
+        page: number = 0,
+        size: number = 50
+    ): Promise<DatasetRowsResponse> {
+        const response = await apiClient.get<DatasetRowsResponse>(
+            `/datasets/${datasetId}/rows`,
+            { params: { page, size } }
         );
         return response.data;
     },

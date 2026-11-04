@@ -61,6 +61,17 @@ export interface DatasetStatisticsResponse {
     newDatasetsLast30Days: number;
 }
 
+export interface DatasetRowsResponse {
+    columns: string[];
+    rows: Record<string, unknown>[];
+    totalRows: number;
+    pageNumber: number;
+    pageSize: number;
+    totalPages: number;
+    hasNext: boolean;
+    hasPrevious: boolean;
+}
+
 export const PROCESSING_STATUS_LABELS: Record<FileProcessingStatus, string> = {
     RECEIVED: "Reçu",
     ANALYZING: "En cours",

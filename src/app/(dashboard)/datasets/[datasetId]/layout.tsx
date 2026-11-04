@@ -16,13 +16,11 @@ import {
     Loader2,
     Play,
     Share2,
-    Wand2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useDataset, useDatasetColumns } from "@/hooks/use-datasets";
-import { useProfiling } from "@/hooks/use-profiling";
-import { CleaningDialog } from "@/components/datasets/cleaning-dialog";
+import { VersionSelector } from "@/components/datasets/version-selector";
 import { useUIStore } from "@/stores/ui-store";
 import { apiClient } from "@/lib/api/client";
 import { cn } from "@/lib/utils/cn";
@@ -83,16 +81,9 @@ export default function DatasetLayout({ children, params }: LayoutProps) {
     const router = useRouter();
     const isMaximized = useUIStore((state) => state.isDatasetMaximized);
     const [isDownloading, setIsDownloading] = useState(false);
-    const [cleaningOpen, setCleaningOpen] = useState(false);
 
     const { data: dataset, isLoading: loadingDataset, isError } = useDataset(datasetId);
     const { data: columns, isLoading: loadingColumns } = useDatasetColumns(datasetId);
-    const { data: profiles } = useProfiling(datasetId);
-
-    const suggestionsCount =
-        profiles?.reduce((acc, p) => acc + p.suggestions.length, 0) ?? 0;
-    const exceptionsCount =
-        profiles?.reduce((acc, p) => acc + p.exceptions.length, 0) ?? 0;
 
     const handleDownload = async () => {
         if (!dataset?.fileId || isDownloading) return;
@@ -130,10 +121,6 @@ export default function DatasetLayout({ children, params }: LayoutProps) {
         router.push(`/analyses?datasetId=${datasetId}`);
     };
 
-    const handleOpenSuggestions = () => {
-        router.push(`/datasets/${datasetId}/quality`);
-    };
-
     if (loadingDataset) {
         return (
             <div className="flex h-[calc(100vh-7rem)] w-full items-center justify-center">
@@ -164,6 +151,8 @@ export default function DatasetLayout({ children, params }: LayoutProps) {
         { label: "Vue d'ensemble", path: basePath },
         { label: "Aperçu des données", path: `${basePath}/data` },
         { label: "Qualité", path: `${basePath}/quality` },
+        { label: "Nettoyage", path: `${basePath}/cleaning` },
+        { label: "Versions", path: `${basePath}/versions` },
         { label: "Utilisation", path: `${basePath}/usage` },
     ];
 
@@ -217,6 +206,7 @@ export default function DatasetLayout({ children, params }: LayoutProps) {
                                     <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-foreground ring-1 ring-inset ring-border/50">
                                         {formatLabel}
                                     </span>
+                                    <VersionSelector datasetId={datasetId} />
                                     <span>{formatNumber(dataset.rowCount)} lignes</span>
                                     <span className="text-border">•</span>
                                     <span>{formatNumber(dataset.columnCount)} colonnes</span>
@@ -248,36 +238,6 @@ export default function DatasetLayout({ children, params }: LayoutProps) {
                                 >
                                     <Share2 className="h-4 w-4" />
                                     Partager
-                                </Button>
-                                <Button
-                                    variant="outline"
-                                    className="h-9 gap-2 rounded-xl bg-background/50 text-xs"
-                                    onClick={() => setCleaningOpen(true)}
-                                >
-                                    <Wand2 className="h-4 w-4" />
-                                    Nettoyer
-                                </Button>
-                                <Button
-                                    variant="outline"
-                                    className={cn(
-                                        "h-9 gap-2 rounded-xl bg-background/50 text-xs",
-                                        suggestionsCount > 0 &&
-                                        "border-hff-blue/40 bg-hff-blue/5 text-hff-blue hover:bg-hff-blue/10"
-                                    )}
-                                    onClick={handleOpenSuggestions}
-                                    disabled={!profiles}
-                                >
-                                    Suggestions
-                                    {suggestionsCount > 0 && (
-                                        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-hff-blue/15 px-1.5 text-[10px] font-bold text-hff-blue">
-                                            {suggestionsCount}
-                                        </span>
-                                    )}
-                                    {exceptionsCount > 0 && (
-                                        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500/15 px-1.5 text-[10px] font-bold text-amber-600">
-                                            {exceptionsCount}
-                                        </span>
-                                    )}
                                 </Button>
                                 <Button
                                     className="h-9 gap-2 rounded-xl bg-hff-yellow text-xs text-hff-navy shadow-sm hover:bg-hff-yellow/90"
@@ -368,12 +328,6 @@ export default function DatasetLayout({ children, params }: LayoutProps) {
             )}
 
             <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden">{children}</div>
-
-            <CleaningDialog
-                datasetId={datasetId}
-                open={cleaningOpen}
-                onOpenChange={setCleaningOpen}
-            />
         </div>
     );
 }
