@@ -260,16 +260,16 @@ export default function DatasetUsagePage({ params }: PageProps) {
                                         <th className="px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                             Analyse
                                         </th>
-                                        <th className="w-[140px] px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                        <th className="w-35 px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                             Utilisateur
                                         </th>
-                                        <th className="w-[140px] px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                        <th className="w-35 px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                             Date
                                         </th>
-                                        <th className="w-[100px] px-3 py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                        <th className="w-25 px-3 py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                             Durée
                                         </th>
-                                        <th className="w-[100px] px-3 py-2 text-center text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                        <th className="w-25 px-3 py-2 text-center text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                             Statut
                                         </th>
                                     </tr>
@@ -347,19 +347,19 @@ export default function DatasetUsagePage({ params }: PageProps) {
                             <table className="w-full table-fixed">
                                 <thead>
                                     <tr className="border-b border-border/40 bg-muted/40">
-                                        <th className="w-[120px] px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                        <th className="w-30 px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                             Format
                                         </th>
-                                        <th className="w-[140px] px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                        <th className="w-35 px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                             Utilisateur
                                         </th>
-                                        <th className="w-[160px] px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                        <th className="w-40 px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                             Date
                                         </th>
-                                        <th className="w-[100px] px-3 py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                                        <th className="w-25 px-3 py-2 text-right text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                                             Taille
                                         </th>
-                                        <th className="w-[80px] px-3 py-2" />
+                                        <th className="w-20 px-3 py-2" />
                                     </tr>
                                 </thead>
                                 <tbody>
